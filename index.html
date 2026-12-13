@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة المحاسبات الإدارية — Triggers / TRG | TG| ThMrH [250]</title>
+
+  <!-- خطوط عربية وتقنية واضحة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            trg: {
+              950: '#050806',
+              900: '#0a110d',
+              850: '#0f1a14',
+              800: '#15241c',
+              750: '#1d3126',
+            },
+            neon: {
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* خلفية Triggers الفحمية الداكنة مع الخطوط القطرية وتوهج أخضر زمردي/نيوني */
+    body {
+      background-color: #050806;
+      background-image:
+        radial-gradient(circle at 82% 10%, rgba(34, 197, 94, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 14% 55%, rgba(16, 185, 129, 0.11) 0%, transparent 50%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(74, 222, 128, 0.035) 0px,
+          rgba(74, 222, 128, 0.035) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+    }
+
+    /* شريط مائل مستوحى من واجهة Triggers */
+    .trg-slash-bar {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        rgba(74, 222, 128, 0.32) 0px,
+        rgba(74, 222, 128, 0.32) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+
+    /* شريط تمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050806;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d3126;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22c55e;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-enter {
+      animation: cardFadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col selection:bg-neon-500 selection:text-trg-950">
+
+  <!-- الشريط العلوي بطابع Triggers / TRG وهوية TG| ThMrH [250] -->
+  <header class="sticky top-0 z-30 bg-trg-900/95 backdrop-blur-md border-b border-neon-500/25 shadow-xl shadow-black/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+
+        <!-- شعار TG المتحرك + التنقل -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-start gap-3">
+          <a href="#top" class="flex items-center gap-3 group">
+            <div class="w-11 h-11 rounded-xl bg-trg-850 border border-neon-400/50 flex items-center justify-center overflow-hidden shadow-lg shadow-neon-500/20 group-hover:border-neon-400 transition-all">
+              <img
+                src="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024"
+                alt="TG| ThMrH [250]"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base sm:text-lg font-black tracking-wide text-neon-400 font-cairo">Triggers</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-extrabold bg-neon-500/15 text-neon-300 border border-neon-400/35">
+                  TRG
+                </span>
+              </div>
+              <p class="text-[11px] font-bold text-slate-400">
+                <span class="text-neon-300 font-mono">TG| ThMrH [250]</span> • <span class="font-mono text-slate-300">9u9y</span>
+              </p>
+            </div>
+          </a>
+
+          <nav aria-label="تنقل البوابة" class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onclick="scrollToSection('heroSection')"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-neon-500 text-trg-950 shadow-sm shadow-neon-500/30 transition-all"
+            >
+              /// الرئيسية
+            </button>
+            <button
+              type="button"
+              onclick="scrollToSection('rulesSection')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-trg-850 hover:bg-trg-750 text-slate-200 hover:text-neon-300 border border-neon-500/20 transition-all"
+            >
+              القوانين
+            </button>
+            <button
+              type="button"
+              onclick="scrollToSection('discordSyncSection')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-trg-850 hover:bg-trg-750 text-neon-300 border border-neon-500/30 transition-all"
+            >
+              ربط الديسكورد
+            </button>
+          </nav>
+        </div>
+
+        <!-- شارة حالة المزامنة وأزرار إدارة المخالفات -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="scrollToSection('discordSyncSection')"
+            id="headerSyncBadge"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-trg-850 text-neon-300 border border-neon-500/35 hover:border-neon-400 transition-all"
+          >
+            <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-neon-400"></span>
+            <span id="headerSyncText">Discord Sync: جاهز</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="syncDiscordNow(false)"
+            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 text-neon-300 border border-neon-500/35 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition-all active:scale-95"
+          >
+            <span>🔄 مزامنة الآن</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openAddModal()"
+            class="inline-flex items-center justify-center gap-1.5 bg-neon-500 hover:bg-neon-400 text-trg-950 text-xs sm:text-sm font-black px-4 py-2 rounded-xl transition-all shadow-lg shadow-neon-500/20 active:scale-95"
+          >
+            <span>+ إضافة مخالفة</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 text-slate-200 hover:text-white border border-neon-500/25 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all active:scale-95"
+          >
+            <span>↺ استعادة الافتراضي</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- شريط مائل جمالي -->
+      <div class="trg-slash-bar h-2 w-full rounded-full mt-3 opacity-80"></div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- بطاقة الهوية والرتب والإحصائيات بطابع Triggers / TRG -->
+    <section id="heroSection" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-trg-900 via-trg-850 to-trg-950 border border-neon-500/35 p-5 sm:p-7 shadow-2xl shadow-neon-950/60">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+        <!-- الشعار المتحرك والهوية والرتب والشارات -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-trg-950/90 border-2 border-neon-400 flex items-center justify-center shadow-[0_0_28px_rgba(34,197,94,0.35)] shrink-0">
+            <img
+              src="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024"
+              alt="TG| ThMrH [250]"
+              class="w-full h-full rounded-full object-cover"
+            />
+            <span class="absolute -bottom-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-neon-500 text-trg-950 shadow">
+              TRG
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-extrabold bg-neon-500/12 text-neon-300 border border-neon-500/30">
+                <span>⚡ Triggers Management</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-extrabold bg-trg-950 text-slate-200 border border-neon-500/25">
+                9u9y
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-trg-950/90 text-slate-200 border border-slate-700/80">
+                <span>🚩 Checkpoint 2026</span>
+                <span class="text-slate-400 font-semibold hidden sm:inline">• Discover your stats</span>
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">
+              TG| ThMrH [250] <span class="text-neon-400 font-cairo text-xl sm:text-2xl font-black">— بوابة المحاسبات الإدارية</span>
+            </h1>
+
+            <!-- شارات الملف التعريفي -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono font-bold">
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-red-500/40 text-red-400">🖥️</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-orange-500/40 text-orange-400">🌀</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-pink-500/40 text-pink-400">▲</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-violet-500/40 text-violet-300">📺</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-blue-500/40 text-blue-400">🎮</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-rose-500/40 text-rose-400">⚔️</span>
+              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-slate-700 text-slate-300">+2</span>
+            </div>
+
+            <!-- الرتب بألوانها -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-extrabold">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-blue-500/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></span>
+                <span>TG| Senior Mod</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-sky-400/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>
+                <span>TG| Management</span>
+                <span class="text-emerald-400">🌿</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-amber-400/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
+                <span>TG| Events Team</span>
+                <span>🎉</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-orange-500/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)]"></span>
+                <span>TG| Support Team</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-cyan-400/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
+                <span>TG| Special id</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-fuchsia-500/45 text-slate-100">
+                <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 shadow-[0_0_8px_rgba(217,70,239,0.8)]"></span>
+                <span>TG| Boosters</span>
+                <span>💎</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-teal-400/45 text-teal-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.8)]"></span>
+                <span>Triggers</span>
+              </span>
+
+              <span class="px-2 py-1 rounded-full bg-trg-950/90 border border-slate-700 text-slate-300 font-mono">
+                +4
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- مربعات العدادات الحية -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="bg-trg-950/85 border border-neon-500/30 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveTotal" class="text-xl sm:text-2xl font-black font-mono text-neon-400">44</div>
+            <div class="text-[11px] font-bold text-slate-300 mt-0.5">إجمالي المخالفات</div>
+          </div>
+
+          <div class="bg-trg-950/85 border border-neon-500/30 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveGeneral" class="text-xl sm:text-2xl font-black font-mono text-white">36</div>
+            <div class="text-[11px] font-bold text-slate-300 mt-0.5">قوانين السيرفر</div>
+          </div>
+
+          <div class="bg-trg-950/85 border border-neon-500/30 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveFight" class="text-xl sm:text-2xl font-black font-mono text-neon-300">8</div>
+            <div class="text-[11px] font-bold text-slate-300 mt-0.5">فايت ار بي</div>
+          </div>
+
+          <div class="bg-trg-950/85 border border-neon-500/30 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveMute" class="text-xl sm:text-2xl font-black font-mono text-amber-300">16</div>
+            <div class="text-[11px] font-bold text-slate-300 mt-0.5">تشمل ميوت</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3 بطاقات تنبيهات إدارية -->
+    <section aria-label="تنبيهات إدارية" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div class="bg-trg-900/95 border border-neon-500/30 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl bg-neon-500/15 border border-neon-400/35 text-neon-400 flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
+          يُمنع إحالة السجن أو الميوت إلى الباند أو العكس.
+        </p>
+      </div>
+
+      <div class="bg-trg-900/95 border border-neon-500/30 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl bg-neon-500/15 border border-neon-400/35 text-neon-400 flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
+          يجب وضع السبب عند السجن أو الميوت أو الباند.
+        </p>
+      </div>
+
+      <div class="bg-trg-900/95 border border-neon-500/30 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl bg-neon-500/15 border border-neon-400/35 text-neon-400 flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
+          أي مخالفة غير مذكورة تُرفع لمسؤولي الباند قبل محاسبة اللاعب.
+        </p>
+      </div>
+    </section>
+
+    <!-- قسم ربط الديسكورد (Discord Sync) والمزامنة التلقائية -->
+    <section id="discordSyncSection" class="bg-trg-900/95 border border-neon-500/30 rounded-2xl p-4 sm:p-6 space-y-5 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-neon-500/15 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base sm:text-xl font-black text-white font-cairo">ربط الديسكورد التلقائي — Discord Sync</h2>
+            <span id="syncStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-trg-850 text-neon-300 border border-neon-500/30">
+              متوقف مؤقتاً
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            استقبل المحاسبات الجديدة من روم الديسكورد تلقائياً عبر قناة/Feed أو Bot Token + Bridge، أو الصق رسائل المحاسبة لتحليلها وإضافتها فوراً دون تكرار.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="toggleAutoSyncBtn"
+            onclick="toggleAutoSync()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-neon-500 hover:bg-neon-400 text-trg-950 transition-all"
+          >
+            ▶ تشغيل الفحص التلقائي
+          </button>
+          <button
+            type="button"
+            onclick="syncDiscordNow(false)"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-trg-850 hover:bg-trg-750 text-neon-300 border border-neon-500/30 transition-all"
+          >
+            🔄 مزامنة الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- إعدادات الاتصال بالديسكورد -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div>
+          <label for="discordChannelId" class="block text-xs font-bold text-slate-300 mb-1.5">رقم الروم (Channel ID)</label>
+          <input
+            type="text"
+            id="discordChannelId"
+            onchange="saveDiscordSettings()"
+            placeholder="مثال: 123456789012345678"
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="discordBotToken" class="block text-xs font-bold text-slate-300 mb-1.5">Bot Token (اختياري عبر Bridge)</label>
+          <input
+            type="password"
+            id="discordBotToken"
+            onchange="saveDiscordSettings()"
+            placeholder="Bot xxxxx..."
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="discordFeedUrl" class="block text-xs font-bold text-slate-300 mb-1.5">رابط Bridge / Webhook JSON Feed</label>
+          <input
+            type="url"
+            id="discordFeedUrl"
+            onchange="saveDiscordSettings()"
+            placeholder="https://your-bridge-domain/messages"
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="syncIntervalSec" class="block text-xs font-bold text-slate-300 mb-1.5">فترة الفحص التلقائي</label>
+          <select
+            id="syncIntervalSec"
+            onchange="updateSyncInterval()"
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold outline-none"
+          >
+            <option value="15">كل 15 ثانية</option>
+            <option value="30" selected>كل 30 ثانية</option>
+            <option value="60">كل دقيقة</option>
+            <option value="120">كل دقيقتين</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- الاستيراد الفوري / اختبار رسالة قادمة من الديسكورد -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+        <div class="lg:col-span-8 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="discordRawInput" class="text-xs font-bold text-slate-300">
+              استيراد / لصق رسائل محاسبة جديدة من الديسكورد (نص عادي أو JSON)
+            </label>
+            <button
+              type="button"
+              onclick="fillSampleDiscordPayload()"
+              class="text-[11px] font-bold text-neon-400 hover:text-neon-300 underline"
+            >
+              إدراج مثال رسالة ديسكورد
+            </button>
+          </div>
+          <textarea
+            id="discordRawInput"
+            rows="3"
+            placeholder="مثال:
+هروب من السيناريو
+45 دقيقه سجن
+( ميوت لمده 24 ساعه شات )"
+            class="w-full bg-trg-950 text-white placeholder-slate-500 border border-neon-500/25 focus:border-neon-400 rounded-xl p-3 text-xs sm:text-sm outline-none"
+          ></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="ingestManualDiscordInput()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-neon-500 hover:bg-neon-400 text-trg-950 transition-all"
+            >
+              ⚡ تحليل وإضافة المحاسبات الجديدة
+            </button>
+            <span id="lastSyncMeta" class="text-[11px] text-slate-400 font-mono">
+              آخر مزامنة: لم تتم بعد • المضاف تلقائياً: <strong id="autoAddedCount" class="text-neon-400">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- سجل المزامنة الأخير -->
+        <div class="lg:col-span-4 bg-trg-950/90 border border-neon-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-neon-300 mb-2">سجل المزامنة المباشر</div>
+            <ul id="syncLogList" class="space-y-1.5 text-[11px] text-slate-300 max-h-28 overflow-y-auto">
+              <li class="text-slate-500">في انتظار أول عملية مزامنة...</li>
+            </ul>
+          </div>
+          <div class="mt-2 pt-2 border-t border-neon-500/10 text-[10px] text-slate-500">
+            ملاحظة: المتصفح يمنع طلبات Discord REST API المباشرة بالـ Token بسبب CORS دون وسيط (Proxy/Bridge) أو Feed Endpoint.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط البحث والفلترة والتبويبات -->
+    <section id="rulesSection" class="bg-trg-900/95 border border-neon-500/25 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+
+        <!-- البحث -->
+        <div class="md:col-span-8 relative">
+          <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-neon-400 text-sm">
+            🔍
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="applyFilters()"
+            placeholder="ابحث بالاسم، المدة، نوع العقوبة، أو الملاحظة..."
+            class="w-full bg-trg-850 text-white placeholder-slate-500 border border-neon-500/25 focus:border-neon-400 focus:ring-2 focus:ring-neon-500/20 rounded-xl py-2.5 pr-10 pl-9 text-xs sm:text-sm font-medium outline-none transition-all"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            title="مسح البحث"
+            class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-neon-400 transition-colors text-xs font-bold"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- فلتر المدة -->
+        <div class="md:col-span-4">
+          <select
+            id="durationFilter"
+            onchange="applyFilters()"
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl py-2.5 px-3.5 text-xs sm:text-sm font-bold outline-none cursor-pointer transition-all"
+          >
+            <option value="all">المدة: الكل</option>
+            <option value="15">15 دقيقة</option>
+            <option value="20">20 دقيقة</option>
+            <option value="30">30 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+            <option value="120">120 دقيقة</option>
+            <option value="mute_24h">ميوت 24 ساعة</option>
+            <option value="mute_3d">ميوت 3 أيام</option>
+            <option value="mute_7d">ميوت أسبوع</option>
+            <option value="escalate">تحويل لمسؤولي الباند</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- تبويبات التصنيف وعدد النتائج الظاهرة -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neon-500/15">
+        <div class="flex flex-wrap items-center gap-2" id="tabsBar">
+          <button
+            type="button"
+            data-tab="all"
+            onclick="selectTab('all')"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all bg-neon-500 text-trg-950 shadow-md shadow-neon-500/20"
+          >
+            الكل (<span id="tabCountAll">44</span>)
+          </button>
+          <button
+            type="button"
+            data-tab="general"
+            onclick="selectTab('general')"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border border-neon-500/20"
+          >
+            قوانين السيرفر (<span id="tabCountGeneral">36</span>)
+          </button>
+          <button
+            type="button"
+            data-tab="mute"
+            onclick="selectTab('mute')"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border border-neon-500/20"
+          >
+            تشمل ميوت (<span id="tabCountMute">16</span>)
+          </button>
+          <button
+            type="button"
+            data-tab="jail_only"
+            onclick="selectTab('jail_only')"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border border-neon-500/20"
+          >
+            سجن فقط (<span id="tabCountJailOnly">19</span>)
+          </button>
+          <button
+            type="button"
+            data-tab="fight"
+            onclick="selectTab('fight')"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border border-neon-500/20"
+          >
+            فايت ار بي (<span id="tabCountFight">8</span>)
+          </button>
+        </div>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-trg-850 border border-neon-500/25 text-xs font-bold text-slate-300">
+          المعروض: <span id="shownCount" class="text-neon-400 font-mono font-extrabold">44</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- شبكة بطاقات المخالفات -->
+    <section id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <!-- رسالة عدم وجود نتائج -->
+    <div id="emptyBox" class="hidden bg-trg-900 border border-neon-500/25 rounded-2xl p-12 text-center space-y-3">
+      <div class="text-3xl">🔎</div>
+      <h2 class="text-lg font-extrabold text-white font-cairo">لا توجد مخالفات مطابقة لبحثك</h2>
+      <p class="text-xs sm:text-sm text-slate-400">جرّب تغيير كلمة البحث أو إعادة ضبط الفلاتر لعرض جميع المخالفات.</p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="mt-2 inline-flex items-center gap-2 bg-neon-500 hover:bg-neon-400 text-trg-950 text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl transition-all"
+      >
+        إعادة ضبط الفلاتر
+      </button>
+    </div>
+
+  </main>
+
+  <!-- التذييل -->
+  <footer class="bg-trg-900/95 border-t border-neon-500/20 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span class="font-extrabold text-neon-400">Triggers / TRG • TG| ThMrH [250]</span>
+      <span>يتم حفظ الإضافات والتعديلات وإعدادات المزامنة تلقائياً في المتصفح</span>
+    </div>
+  </footer>
+
+  <!-- نافذة إضافة / تعديل مخالفة -->
+  <div id="ruleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-trg-900 border border-neon-500/35 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden card-enter">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neon-500/20 bg-trg-850">
+        <h2 id="ruleModalTitle" class="text-base sm:text-lg font-extrabold text-white font-cairo">إضافة مخالفة جديدة</h2>
+        <button type="button" onclick="closeRuleModal()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-trg-750 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="ruleForm" onsubmit="handleRuleSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="formRuleId" />
+
+        <div>
+          <label for="formTitle" class="block text-xs font-bold text-slate-300 mb-1.5">اسم التهمة / المخالفة <span class="text-neon-400">*</span></label>
+          <input
+            type="text"
+            id="formTitle"
+            required
+            placeholder="مثال: تخريب"
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-4 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="formCategory" class="block text-xs font-bold text-slate-300 mb-1.5">القسم <span class="text-neon-400">*</span></label>
+            <select id="formCategory" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+              <option value="general">قوانين السيرفر (punishments-Rules)</option>
+              <option value="fight">فايت ار بي (Fight Rp-Rules)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="formPunishmentType" class="block text-xs font-bold text-slate-300 mb-1.5">نوع العقوبة <span class="text-neon-400">*</span></label>
+            <select id="formPunishmentType" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+              <option value="jail">سجن (دقائق)</option>
+              <option value="fight_ban">باند فايت ار بي (دقائق)</option>
+              <option value="escalate">تحويل لمسؤولي الباند</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="minutesFieldBox">
+            <label for="formMinutes" class="block text-xs font-bold text-slate-300 mb-1.5">المدة بالدقائق</label>
+            <input
+              type="number"
+              id="formMinutes"
+              min="0"
+              step="1"
+              value="30"
+              class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
+            />
+          </div>
+
+          <div id="muteFieldBox">
+            <label for="formMute" class="block text-xs font-bold text-slate-300 mb-1.5">الميوت (إن وجد)</label>
+            <input
+              type="text"
+              id="formMute"
+              placeholder="مثال: ميوت لمده اسبوع سواء شات او صوتي"
+              class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="formNote" class="block text-xs font-bold text-slate-300 mb-1.5">ملاحظة إضافية (اختياري)</label>
+          <input
+            type="text"
+            id="formNote"
+            placeholder="أي شروط أو ملاحظات خاصة بالمخالفة..."
+            class="w-full bg-trg-850 text-white border border-neon-500/25 focus:border-neon-400 rounded-xl px-4 py-2.5 text-sm outline-none"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-neon-500/20">
+          <button type="button" onclick="closeRuleModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750 transition-all">
+            إلغاء
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black text-trg-950 bg-neon-500 hover:bg-neon-400 shadow-lg shadow-neon-500/20 transition-all">
+            حفظ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد مخصصة -->
+  <div id="confirmBox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-trg-900 border border-neon-500/35 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 card-enter">
+      <div class="flex items-center gap-3 text-neon-400">
+        <div class="w-10 h-10 rounded-xl bg-neon-500/15 border border-neon-400/35 flex items-center justify-center font-extrabold shrink-0">
+          ⚠️
+        </div>
+        <h2 id="confirmTitle" class="text-base sm:text-lg font-extrabold text-white font-cairo">تأكيد الإجراء</h2>
+      </div>
+      <p id="confirmDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeConfirmBox()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750">
+          إلغاء
+        </button>
+        <button type="button" id="confirmBtn" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-black text-trg-950 bg-neon-500 hover:bg-neon-400 shadow-lg shadow-neon-500/20">
+          تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- منطقة إشعارات Toast -->
+  <div id="toastArea" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // القائمة الافتراضية الكاملة (44 مخالفة: 36 punishments-Rules + 8 Fight Rp-Rules)
+    const INITIAL_RULES = [
+      // --- 15 دقيقة ---
+      { id: 27, title: "لعب واقف ( بالرانك )", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
+      { id: 28, title: "لعب منطقه زرقاء في الرنقن ( بالرانك )", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
+      { id: 33, title: "لبس عصابه [ وهو مو بنفس العصابه او مو بعصابه ]", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
+      { id: 29, title: "سبام بالشات", category: "general", punishmentType: "jail", minutes: 15, mute: "ميوت لمده 24 ساعه للشات فقط", note: "" },
+
+      // --- 20 دقيقة ---
+      { id: 34, title: "التيم بدون سكواد [ في الريد زون ]", category: "general", punishmentType: "jail", minutes: 20, mute: "", note: "" },
+      { id: 31, title: "اسلوب سيء بالشات", category: "general", punishmentType: "jail", minutes: 20, mute: "ميوت لمده 24 ساعه في شات كذالك صوتي", note: "" },
+      { id: 8, title: "ازعاج", category: "general", punishmentType: "jail", minutes: 20, mute: "ميوت لمده ثلاث ايام سواء كان الازعاج شات او صوتي", note: "" },
+
+      // --- 30 دقيقة ---
+      { id: 4, title: "اسم غير لائق", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 9, title: "عدم الإحترام او اسلوب سيء", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 12, title: "تبقيس ( بالرانك )", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 13, title: "سبيد بوست ( بالرانك )", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 18, title: "عدم وجود تصوير", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 19, title: "ملاحقة ستريمر", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 20, title: "تخريم من ورا الجدار", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 30, title: "السبيد بوست", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 32, title: "استغلال الثغرات [ في ماب شيبمنت فقط ]", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 35, title: "قتل شخص برا الزون وهو داخل الزون [ في الريد زون ]", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 44, title: "عدم وجود تصوير", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
+      { id: 1, title: "تخريب", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "ويتم تدبيل العقوبة في حال كانت فعالية" },
+      { id: 11, title: "انتحال الشخصية بأي شكل من الأشكال", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "في حال كان انتحال شخصيه اداري يتم رفع موضوعه للباند منجر" },
+      { id: 2, title: "استخدام الايموت بطريقه خاطئه", category: "general", punishmentType: "jail", minutes: 30, mute: "ميوت لمده ثلاث ايام شات", note: "" },
+      { id: 3, title: "اللعن", category: "general", punishmentType: "jail", minutes: 30, mute: "ميوت لمده اسبوع سواء شات او صوتي", note: "" },
+      { id: 37, title: "التيم بدون سكواد", category: "fight", punishmentType: "fight_ban", minutes: 30, mute: "", note: "باند فايت اربي" },
+      { id: 40, title: "تبقيس", category: "fight", punishmentType: "fight_ban", minutes: 30, mute: "", note: "باند فايت اربي" },
+      { id: 43, title: "الصدم العشوائي", category: "fight", punishmentType: "fight_ban", minutes: 30, mute: "", note: "باند فايت اربي" },
+
+      // --- 60 دقيقة ---
+      { id: 25, title: "لبس بيد بنت وهو رجال", category: "general", punishmentType: "jail", minutes: 60, mute: "", note: "" },
+      { id: 26, title: "الاستهبال بل دعم الفني", category: "general", punishmentType: "jail", minutes: 60, mute: "", note: "" },
+      { id: 10, title: "تشغيل اغاني", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع صوتي", note: "60 دقيقه كذلك ميوت" },
+      { id: 24, title: "تشفير", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده ثلاث ايام سواء كان شات او صوتي", note: "" },
+      { id: 5, title: "السب - الإهانة", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع سواء كان السب شات او صوتي", note: "" },
+      { id: 14, title: "قذف في شات", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع مع مده السجن في روم السجن", note: "" },
+      { id: 15, title: "قذف", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع", note: "" },
+      { id: 16, title: "دخول الاعراض", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت شات كذالك صوتي لمده اسبوع", note: "" },
+      { id: 6, title: "العنصريه", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع سواء كان شات او صوتي", note: "بعض الحالات تستثنى و يتم رفع موضوعه للباند منجر في حال كنت تشوف الحاله تستثنى و تشوفه ما يستاهل سجن" },
+      { id: 38, title: "سبيد بوست ( الفايت اربي )", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
+      { id: 39, title: "قتل قبل المدة المحددة", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
+      { id: 42, title: "التدخل في فايت", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
+
+      // --- 120 دقيقة ---
+      { id: 7, title: "التنمر", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام سواء كان التنمر شات او صوتي", note: "" },
+      { id: 17, title: "تحرش", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام شات كذالك صوتي", note: "" },
+      { id: 21, title: "عدم احترام اداري", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام شات كذالك صوتي", note: "" },
+      { id: 22, title: "التحدث في سياسه", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده أسبوع ايام شات كذالك صوتي", note: "" },
+      { id: 36, title: "قتل بدون تهديد", category: "fight", punishmentType: "fight_ban", minutes: 120, mute: "", note: "باند فايت اربي" },
+      { id: 41, title: "قتل شخص رافع يده", category: "fight", punishmentType: "fight_ban", minutes: 120, mute: "", note: "باند فايت اربي" },
+
+      // --- تحويل لمسؤولي الباند ---
+      { id: 23, title: "سب دوله", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: "يتحول إلى مسؤولين ألباند" },
+    ];
+
+    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v1';
+    const DISCORD_CONFIG_KEY = 'trg_thmrh_discord_sync_config_v1';
+
+    let rulesData = [];
+    let activeTab = 'all';
+    let autoSyncTimer = null;
+    let isAutoSyncRunning = false;
+
+    let discordConfig = {
+      channelId: '',
+      botToken: '',
+      feedUrl: '',
+      intervalSec: 30,
+      seenMessageIds: [],
+      autoAddedCount: 0,
+      lastSyncAt: null,
+      logs: [],
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRulesFromStorage();
+      loadDiscordConfig();
+      updateAllCounters();
+      applyFilters();
+    });
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function loadRulesFromStorage() {
+      try {
+        const raw = localStorage.getItem(RULES_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          rulesData = Array.isArray(parsed) && parsed.length > 0 ? parsed : cloneRules(INITIAL_RULES);
+        } else {
+          rulesData = cloneRules(INITIAL_RULES);
+          persistRules();
+        }
+      } catch (err) {
+        rulesData = cloneRules(INITIAL_RULES);
+        showToast('تعذر قراءة التخزين المحلي، تم تحميل القائمة الافتراضية', 'error');
+      }
+    }
+
+    function persistRules() {
+      try {
+        localStorage.setItem(RULES_STORAGE_KEY, JSON.stringify(rulesData));
+        updateAllCounters();
+      } catch (err) {
+        showToast('تعذر حفظ التغييرات في المتصفح', 'error');
+      }
+    }
+
+    function cloneRules(list) {
+      return JSON.parse(JSON.stringify(list));
+    }
+
+    // ==================== إعدادات ومزامنة الديسكورد ====================
+    function loadDiscordConfig() {
+      try {
+        const raw = localStorage.getItem(DISCORD_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          discordConfig = { ...discordConfig, ...parsed };
+        }
+      } catch (err) {
+        // تجاهل خطأ القراءة
+      }
+
+      document.getElementById('discordChannelId').value = discordConfig.channelId || '';
+      document.getElementById('discordBotToken').value = discordConfig.botToken || '';
+      document.getElementById('discordFeedUrl').value = discordConfig.feedUrl || '';
+      document.getElementById('syncIntervalSec').value = String(discordConfig.intervalSec || 30);
+      renderSyncMetaAndLogs();
+    }
+
+    function saveDiscordConfig() {
+      try {
+        localStorage.setItem(DISCORD_CONFIG_KEY, JSON.stringify(discordConfig));
+      } catch (err) {
+        // تجاهل خطأ الحفظ
+      }
+    }
+
+    function saveDiscordSettings() {
+      discordConfig.channelId = document.getElementById('discordChannelId').value.trim();
+      discordConfig.botToken = document.getElementById('discordBotToken').value.trim();
+      discordConfig.feedUrl = document.getElementById('discordFeedUrl').value.trim();
+      discordConfig.intervalSec = parseInt(document.getElementById('syncIntervalSec').value, 10) || 30;
+      saveDiscordConfig();
+      pushSyncLog('تم حفظ إعدادات ربط الديسكورد');
+    }
+
+    function updateSyncInterval() {
+      saveDiscordSettings();
+      if (isAutoSyncRunning) {
+        stopAutoSync();
+        startAutoSync();
+      }
+    }
+
+    function addSyncLog(msg) {
+      const time = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      discordConfig.logs = [{ time, msg }, ...(discordConfig.logs || [])].slice(0, 15);
+      discordConfig.lastSyncAt = time;
+      saveDiscordConfig();
+      renderSyncMetaAndLogs();
+    }
+
+    function pushSyncLog(msg) {
+      addSyncLog(msg);
+    }
+
+    function renderSyncMetaAndLogs() {
+      document.getElementById('autoAddedCount').textContent = discordConfig.autoAddedCount || 0;
+      document.getElementById('lastSyncMeta').innerHTML =
+        `آخر مزامنة: ${discordConfig.lastSyncAt ? escapeHtml(discordConfig.lastSyncAt) : 'لم تتم بعد'} • المضاف تلقائياً: <strong id="autoAddedCount" class="text-neon-400">${discordConfig.autoAddedCount || 0}</strong>`;
+
+      const listEl = document.getElementById('syncLogList');
+      if (!discordConfig.logs || discordConfig.logs.length === 0) {
+        listEl.innerHTML = '<li class="text-slate-500">في انتظار أول عملية مزامنة...</li>';
+        return;
+      }
+
+      listEl.innerHTML = discordConfig.logs.map(item =>
+        `<li class="flex items-start gap-1.5"><span class="text-neon-400 font-mono shrink-0">[${escapeHtml(item.time)}]</span><span>${escapeHtml(item.msg)}</span></li>`
+      ).join('');
+    }
+
+    function setSyncStatus(mode, label) {
+      const dot = document.getElementById('headerSyncDot');
+      const text = document.getElementById('headerSyncText');
+      const pill = document.getElementById('syncStatusPill');
+
+      if (mode === 'active') {
+        dot.className = 'w-2 h-2 rounded-full bg-neon-400 animate-ping';
+        text.textContent = label || 'Discord Sync: نشط';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-neon-500/20 text-neon-300 border border-neon-400/40';
+        pill.textContent = 'الفحص التلقائي يعمل';
+      } else if (mode === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        text.textContent = label || 'Discord Sync: جاري المزامنة...';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        pill.textContent = 'جاري الجلب...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-neon-400';
+        text.textContent = label || 'Discord Sync: جاهز';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-trg-850 text-neon-300 border border-neon-500/30';
+        pill.textContent = 'متوقف مؤقتاً';
+      }
+    }
+
+    function toggleAutoSync() {
+      if (isAutoSyncRunning) {
+        stopAutoSync();
+        showToast('تم إيقاف الفحص التلقائي للديسكورد', 'info');
+      } else {
+        startAutoSync();
+        showToast('تم تشغيل الفحص التلقائي للديسكورد', 'success');
+      }
+    }
+
+    function startAutoSync() {
+      saveDiscordSettings();
+      isAutoSyncRunning = true;
+      const btn = document.getElementById('toggleAutoSyncBtn');
+      btn.textContent = '⏹ إيقاف الفحص التلقائي';
+      btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 hover:bg-amber-400 text-trg-950 transition-all';
+      setSyncStatus('active', `Discord Sync: كل ${discordConfig.intervalSec}ث`);
+      addSyncLog(`تم تشغيل الفحص التلقائي كل ${discordConfig.intervalSec} ثانية`);
+
+      syncDiscordNow(true);
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        syncDiscordNow(true);
+      }, (discordConfig.intervalSec || 30) * 1000);
+    }
+
+    function stopAutoSync() {
+      isAutoSyncRunning = false;
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      const btn = document.getElementById('toggleAutoSyncBtn');
+      btn.textContent = '▶ تشغيل الفحص التلقائي';
+      btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-neon-500 hover:bg-neon-400 text-trg-950 transition-all';
+      setSyncStatus('idle', 'Discord Sync: جاهز');
+    }
+
+    // تحليل نص أو مصفوفة رسائل قادمة من الديسكورد وتحويلها إلى مخالفات
+    function parseDiscordMessagesToRules(rawInput) {
+      if (!rawInput) return [];
+      const extracted = [];
+
+      // محاولة قراءة JSON إذا كان المدخل بصيغة JSON
+      let trimmed = String(rawInput).trim();
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.messages) ? parsed.messages : [parsed]);
+          list.forEach((entry, idx) => {
+            if (!entry) return;
+            const msgId = entry.id || `json_${idx}_${Date.now()}`;
+            if (typeof entry === 'string') {
+              const parsedFromStr = parseTextBlockToRule(entry, msgId);
+              if (parsedFromStr) extracted.push(parsedFromStr);
+            } else if (entry.title) {
+              extracted.push({
+                externalId: String(msgId),
+                title: String(entry.title).trim(),
+                category: entry.category === 'fight' ? 'fight' : 'general',
+                punishmentType: entry.punishmentType || (entry.category === 'fight' ? 'fight_ban' : 'jail'),
+                minutes: Number(entry.minutes) || 0,
+                mute: entry.mute ? String(entry.mute).trim() : '',
+                note: entry.note ? String(entry.note).trim() : '',
+              });
+            } else if (entry.content) {
+              const parsedFromContent = parseTextBlockToRule(String(entry.content), msgId);
+              if (parsedFromContent) extracted.push(parsedFromContent);
+            }
+          });
+          return extracted;
+        } catch (e) {
+          // إذا لم يكن JSON صالحاً، نكمل كتحليل نصي عادي
+        }
+      }
+
+      // تقسيم النص إلى كتل (تفصلها سطور فارغة أو فواصل رسائل)
+      const blocks = trimmed
+        .split(/\n\s*\n|---+|===+/)
+        .map(b => b.trim())
+        .filter(Boolean);
+
+      blocks.forEach((block, idx) => {
+        const rule = parseTextBlockToRule(block, `msg_${Date.now()}_${idx}`);
+        if (rule) extracted.push(rule);
+      });
+
+      return extracted;
+    }
+
+    function parseTextBlockToRule(blockText, externalId) {
+      const lines = blockText
+        .split(/\r?\n/)
+        .map(l => l.replace(/^\*\*|\*\*$/g, '').trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) return null;
+
+      // تجاهل الأسطر التي هي منشنات أو عناوين أقسام فقط
+      const meaningfulLines = lines.filter(l => !/^<@!?&?\d+>$/.test(l) && !/^\|\|\s*@everyone\s*\|\|$/.test(l));
+      if (meaningfulLines.length === 0) return null;
+
+      let title = meaningfulLines[0];
+      let minutes = 30;
+      let category = 'general';
+      let punishmentType = 'jail';
+      let mute = '';
+      let note = '';
+
+      const fullText = meaningfulLines.join(' ');
+
+      // تحديد القسم ونوع العقوبة
+      if (/باند\s*فايت|fight\s*rp/i.test(fullText)) {
+        category = 'fight';
+        punishmentType = 'fight_ban';
+        note = 'باند فايت اربي';
+      } else if (/تحويل\s*إلى\s*مسؤول|مسؤولي\s*الباند|باند\s*منجر/i.test(fullText)) {
+        punishmentType = 'escalate';
+        minutes = 0;
+      }
+
+      // استخراج المدة بالدقائق
+      const minMatch = fullText.match(/(\d+)\s*(?:دقيقه|دقيقة|دقائق)/);
+      if (minMatch && punishmentType !== 'escalate') {
+        minutes = parseInt(minMatch[1], 10) || 0;
+      }
+
+      // استخراج الميوت
+      const muteMatch = meaningfulLines.find(l => /ميوت/.test(l));
+      if (muteMatch) {
+        mute = muteMatch.replace(/^\(|\)$/g, '').trim();
+      }
+
+      // استخراج الملاحظة
+      const noteMatch = meaningfulLines.find(l => /ملاحظة|يتم\s*تدبيل|يتم\s*رفع|يتحول|باند\s*فايت/.test(l));
+      if (noteMatch && noteMatch !== title) {
+        note = noteMatch.replace(/^\(|\)$/g, '').trim();
+      }
+
+      // تنظيف العنوان إذا كان يحتوي على مدة في نفس السطر
+      title = title
+        .replace(/\s*\d+\s*(?:دقيقه|دقيقة|دقائق).*$/, '')
+        .replace(/^[•\-*]+\s*/, '')
+        .trim();
+
+      if (!title || title.length < 2) return null;
+
+      return {
+        externalId: String(externalId),
+        title,
+        category,
+        punishmentType,
+        minutes,
+        mute,
+        note,
+      };
+    }
+
+    function appendParsedRules(parsedRules, sourceLabel) {
+      if (!Array.isArray(parsedRules) || parsedRules.length === 0) return 0;
+
+      let added = 0;
+      const seenSet = new Set(discordConfig.seenMessageIds || []);
+
+      parsedRules.forEach(item => {
+        if (item.externalId && seenSet.has(item.externalId)) {
+          return;
+        }
+
+        // منع التكرار إذا كانت نفس المخالفة موجودة بنفس العنوان والمدة
+        const exists = rulesData.some(
+          r => r.title.trim() === item.title.trim() && Number(r.minutes) === Number(item.minutes)
+        );
+
+        if (!exists) {
+          const nextId = rulesData.length > 0 ? Math.max(...rulesData.map(r => Number(r.id) || 0)) + 1 : 1;
+          rulesData.unshift({
+            id: nextId,
+            title: item.title,
+            category: item.category,
+            punishmentType: item.punishmentType,
+            minutes: item.minutes,
+            mute: item.mute,
+            note: item.note,
+          });
+          added += 1;
+        }
+
+        if (item.externalId) {
+          seenSet.add(item.externalId);
+        }
+      });
+
+      discordConfig.seenMessageIds = Array.from(seenSet).slice(-300);
+      if (added > 0) {
+        discordConfig.autoAddedCount = (discordConfig.autoAddedCount || 0) + added;
+        persistRules();
+        applyFilters();
+        addSyncLog(`تمت إضافة ${added} مخالفة جديدة تلقائياً (${sourceLabel})`);
+        showToast(`تمت إضافة ${added} مخالفة جديدة من الديسكورد`, 'success');
+      } else {
+        addSyncLog(`تم الفحص (${sourceLabel}): لا توجد مخالفات جديدة`);
+      }
+
+      saveDiscordConfig();
+      return added;
+    }
+
+    function ingestManualDiscordInput() {
+      const textarea = document.getElementById('discordRawInput');
+      const raw = textarea.value.trim();
+      if (!raw) {
+        showToast('اكتب أو الصق رسالة محاسبة أولاً', 'error');
+        return;
+      }
+
+      const parsed = parseDiscordMessagesToRules(raw);
+      if (parsed.length === 0) {
+        showToast('لم يتم التعرف على مخالفة في النص المدخل', 'error');
+        return;
+      }
+
+      const added = appendParsedRules(parsed, 'إدخال مباشر');
+      if (added > 0) {
+        textarea.value = '';
+      }
+    }
+
+    function fillSampleDiscordPayload() {
+      const sample = `مخالفة قيادة عكسية\n45 دقيقه سجن\n( ميوت لمده 24 ساعه شات )`;
+      document.getElementById('discordRawInput').value = sample;
+      showToast('تم إدراج مثال رسالة محاسبة من الديسكورد', 'info');
+    }
+
+    async function syncDiscordNow(silent = false) {
+      saveDiscordSettings();
+      const prevMode = isAutoSyncRunning ? 'active' : 'idle';
+      setSyncStatus('syncing', 'Discord Sync: جاري الجلب...');
+
+      try {
+        // أولاً: التحقق من وجود نص مكتوب في حقل الاستيراد الفوري
+        const manualText = document.getElementById('discordRawInput').value.trim();
+        if (manualText) {
+          const parsedManual = parseDiscordMessagesToRules(manualText);
+          if (parsedManual.length > 0) {
+            const added = appendParsedRules(parsedManual, 'صندوق الرسائل');
+            if (added > 0) {
+              document.getElementById('discordRawInput').value = '';
+            }
+          }
+        }
+
+        // ثانياً: إذا تم ضبط رابط Bridge / Feed خارجي، يتم جلبه تلقائياً
+        if (discordConfig.feedUrl) {
+          const res = await fetch(discordConfig.feedUrl, { cache: 'no-store' });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const contentType = res.headers.get('content-type') || '';
+          const payload = contentType.includes('application/json') ? await res.json() : await res.text();
+          const serialized = typeof payload === 'string' ? payload : JSON.stringify(payload);
+          const parsedFeed = parseDiscordMessagesToRules(serialized);
+          appendParsedRules(parsedFeed, 'Discord Feed');
+        } else if (discordConfig.channelId && discordConfig.botToken) {
+          // محاولة الجلب المباشر (تعمل إذا كان هناك وسيط أو بيئة تسمح بذلك)
+          const url = `https://discord.com/api/v10/channels/${encodeURIComponent(discordConfig.channelId)}/messages?limit=15`;
+          const res = await fetch(url, {
+            headers: {
+              Authorization: discordConfig.botToken.startsWith('Bot ')
+                ? discordConfig.botToken
+                : `Bot ${discordConfig.botToken}`,
+            },
+          });
+          if (!res.ok) {
+            throw new Error(`تعذر الوصول للروم (${res.status}) — استخدم رابط Bridge/Feed أو الصق الرسائل`);
+          }
+          const messages = await res.json();
+          if (Array.isArray(messages)) {
+            const combinedText = messages
+              .slice()
+              .reverse()
+              .map(m => `${m.content || ''}\n${(m.embeds || []).map(e => `${e.title || ''}\n${e.description || ''}`).join('\n')}`)
+              .filter(t => t.trim().length > 0)
+              .join('\n---\n');
+            const parsedApi = parseDiscordMessagesToRules(combinedText);
+            appendParsedRules(parsedApi, `روم ${discordConfig.channelId}`);
+          }
+        } else if (!manualText) {
+          addSyncLog('تم الفحص: أضف رابط Feed/Bridge أو الصق رسالة محاسبة للمزامنة');
+          if (!silent) {
+            showToast('أضف رابط Feed/Bridge أو الصق رسالة محاسبة للمزامنة', 'info');
+          }
+        }
+      } catch (err) {
+        addSyncLog(`تنبيه مزامنة: ${err.message || 'تعذر الاتصال'}`);
+        if (!silent) {
+          showToast(err.message || 'تعذر جلب رسائل الديسكورد مباشرة', 'error');
+        }
+      } finally {
+        if (isAutoSyncRunning) {
+          setSyncStatus('active', `Discord Sync: كل ${discordConfig.intervalSec}ث`);
+        } else {
+          setSyncStatus(prevMode, 'Discord Sync: جاهز');
+        }
+      }
+    }
+
+    // حساب وزن العقوبة للترتيب التصاعدي من الأدنى إلى الأعلى في قسم "الكل"
+    function getSeverityScore(rule) {
+      if (rule.punishmentType === 'escalate') {
+        return 999999;
+      }
+      const mins = Number(rule.minutes) || 0;
+      const hasMute = rule.mute && rule.mute.trim() !== '' ? 1 : 0;
+      let muteWeight = 0;
+      if (hasMute) {
+        if (rule.mute.includes('24 ساعه') || rule.mute.includes('24 ساعة')) muteWeight = 1;
+        else if (rule.mute.includes('ثلاث ايام') || rule.mute.includes('3 أيام')) muteWeight = 2;
+        else if (rule.mute.includes('اسبوع') || rule.mute.includes('أسبوع')) muteWeight = 3;
+        else muteWeight = 1;
+      }
+      const noteWeight = rule.note && rule.note.trim() !== '' ? 0.25 : 0;
+      const fightWeight = rule.category === 'fight' ? 0.5 : 0;
+      return mins * 100 + muteWeight * 10 + fightWeight + noteWeight;
+    }
+
+    function sortRulesAscending(list) {
+      return [...list].sort((a, b) => {
+        const diff = getSeverityScore(a) - getSeverityScore(b);
+        if (diff !== 0) return diff;
+        return a.title.localeCompare(b.title, 'ar');
+      });
+    }
+
+    function isJailOnlyRule(rule) {
+      return rule.category === 'general' && rule.punishmentType === 'jail' && (!rule.mute || rule.mute.trim() === '');
+    }
+
+    function updateAllCounters() {
+      const total = rulesData.length;
+      const generalCount = rulesData.filter(r => r.category === 'general').length;
+      const muteCount = rulesData.filter(r => r.mute && r.mute.trim() !== '').length;
+      const jailOnlyCount = rulesData.filter(isJailOnlyRule).length;
+      const fightCount = rulesData.filter(r => r.category === 'fight').length;
+
+      document.getElementById('liveTotal').textContent = total;
+      document.getElementById('liveGeneral').textContent = generalCount;
+      document.getElementById('liveMute').textContent = muteCount;
+      document.getElementById('liveFight').textContent = fightCount;
+
+      document.getElementById('tabCountAll').textContent = total;
+      document.getElementById('tabCountGeneral').textContent = generalCount;
+      document.getElementById('tabCountMute').textContent = muteCount;
+      document.getElementById('tabCountJailOnly').textContent = jailOnlyCount;
+      document.getElementById('tabCountFight').textContent = fightCount;
+    }
+
+    function selectTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all bg-neon-500 text-trg-950 shadow-md shadow-neon-500/20'
+          : 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border border-neon-500/20';
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      input.focus();
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('durationFilter').value = 'all';
+      selectTab('all');
+    }
+
+    function getPunishmentDetails(rule) {
+      if (rule.punishmentType === 'escalate') {
+        return {
+          mainBadge: '🚨 تحويل لمسؤولي الباند',
+          mainBadgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+          punishmentSummary: 'تحويل لمسؤولي الباند',
+        };
+      }
+
+      const mins = Number(rule.minutes) || 0;
+      if (rule.punishmentType === 'fight_ban' || rule.category === 'fight') {
+        return {
+          mainBadge: `⚔️ باند فايت ار بي ${mins} دقيقة`,
+          mainBadgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/35',
+          punishmentSummary: `${mins} دقيقة باند فايت ار بي`,
+        };
+      }
+
+      return {
+        mainBadge: `🔒 سجن ${mins} دقيقة`,
+        mainBadgeClass: 'bg-trg-800 text-slate-100 border-slate-700',
+        punishmentSummary: `${mins} دقيقة سجن`,
+      };
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const durFilter = document.getElementById('durationFilter').value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      if (query) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const filtered = rulesData.filter(rule => {
+        if (activeTab === 'general' && rule.category !== 'general') return false;
+        if (activeTab === 'mute' && (!rule.mute || rule.mute.trim() === '')) return false;
+        if (activeTab === 'jail_only' && !isJailOnlyRule(rule)) return false;
+        if (activeTab === 'fight' && rule.category !== 'fight') return false;
+
+        if (durFilter !== 'all') {
+          if (['15', '20', '30', '60', '120'].includes(durFilter)) {
+            if (rule.punishmentType === 'escalate' || String(rule.minutes) !== durFilter) return false;
+          } else if (durFilter === 'mute_24h') {
+            if (!rule.mute || (!rule.mute.includes('24 ساعه') && !rule.mute.includes('24 ساعة'))) return false;
+          } else if (durFilter === 'mute_3d') {
+            if (!rule.mute || (!rule.mute.includes('ثلاث ايام') && !rule.mute.includes('3 أيام'))) return false;
+          } else if (durFilter === 'mute_7d') {
+            if (!rule.mute || (!rule.mute.includes('اسبوع') && !rule.mute.includes('أسبوع'))) return false;
+          } else if (durFilter === 'escalate') {
+            if (rule.punishmentType !== 'escalate') return false;
+          }
+        }
+
+        if (query) {
+          const details = getPunishmentDetails(rule);
+          const haystack = `${rule.title} ${details.punishmentSummary} ${rule.mute} ${rule.note}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      const finalItems = activeTab === 'all' ? sortRulesAscending(filtered) : filtered;
+      renderCards(finalItems);
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById('rulesGrid');
+      const emptyBox = document.getElementById('emptyBox');
+      document.getElementById('shownCount').textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = items.map(rule => {
+        const details = getPunishmentDetails(rule);
+        const isFight = rule.category === 'fight';
+
+        const categoryBadge = isFight
+          ? `<span class="text-[11px] font-extrabold px-2.5 py-1 
